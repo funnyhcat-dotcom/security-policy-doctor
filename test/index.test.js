@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { auditSecurityPolicy, formatReport } from '../src/index.js';
+import fs from 'node:fs';
+const good=fs.readFileSync('examples/good.md','utf8');
+test('passes complete strict security policy',()=>{const r=auditSecurityPolicy(good,{profile:'strict',failOnWarning:true}); assert.equal(r.ok,true); assert.equal(r.grade,'A')});
+test('fails missing private reporting',()=>{const r=auditSecurityPolicy('# Security\n\nReport bugs.'); assert.equal(r.ok,false); assert.match(r.errors.join('\n'),/private reporting/); assert.match(r.errors.join('\n'),/disclose publicly/) });
+test('flags public issue direction',()=>{const r=auditSecurityPolicy('# Security Policy\n\nOpen a public issue for vulnerabilities. Email security@example.com.'); assert.match(r.errors.join('\n'),/public issues/) });
+test('warns short policy in strict mode',()=>{const r=auditSecurityPolicy('# Security Policy\n\nReport privately by email security@example.com. Do not disclose publicly. Supported versions latest. Response within 3 days. Scope in scope.',{profile:'strict'}); assert.match(r.warnings.join('\n'),/short/) });
+test('formats reports',()=>{const r=auditSecurityPolicy(good); assert.doesNotThrow(()=>JSON.parse(formatReport(r,'json'))); assert.match(formatReport(r,'markdown'),/Security Policy Doctor Report/) });

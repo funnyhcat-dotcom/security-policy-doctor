@@ -1,0 +1,16 @@
+{
+  "name": "security-policy-doctor",
+  "version": "0.1.0",
+  "description": "Audit SECURITY.md files for supported versions, private vulnerability reporting, response expectations, disclosure rules, scope, and contact quality.",
+  "type": "module",
+  "bin": { "security-policy-doctor": "./bin/security-policy-doctor.js" },
+  "scripts": {
+    "test": "node --test",
+    "check": "node --test && node bin/security-policy-doctor.js examples/good.md --profile strict --fail-on-warning && sh -c 'node bin/security-policy-doctor.js examples/bad.md --fail-on-error >/tmp/security-policy-bad.txt; test $? -eq 1'"
+  },
+  "keywords": ["security-policy", "security", "responsible-disclosure", "github", "opensource", "vulnerability", "cli"],
+  "author": "funnyhcat-dotcom",
+  "license": "MIT",
+  "engines": { "node": ">=18" },
+  "files": ["bin", "src", "examples", "docs", "README.md", "LICENSE"]
+}

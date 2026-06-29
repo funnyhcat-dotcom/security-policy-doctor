@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#111827"/>
+  <circle cx="1030" cy="125" r="215" fill="#ef4444" opacity="0.24"/>
+  <circle cx="145" cy="540" r="230" fill="#38bdf8" opacity="0.16"/>
+  <text x="80" y="215" fill="#f9fafb" font-family="Arial, sans-serif" font-size="72" font-weight="700">security-policy-doctor</text>
+  <text x="84" y="308" fill="#fecaca" font-family="Arial, sans-serif" font-size="34">Make vulnerability reporting safe and clear</text>
+  <text x="84" y="398" fill="#d1d5db" font-family="Arial, sans-serif" font-size="30">Versions • private reports • SLA • scope • safe harbor</text>
+  <rect x="84" y="468" width="510" height="64" rx="18" fill="#ef4444"/>
+  <text x="114" y="510" fill="#fff1f2" font-family="Arial, sans-serif" font-size="30" font-weight="700">npx security-policy-doctor</text>
+</svg>
